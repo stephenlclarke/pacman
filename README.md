@@ -182,11 +182,13 @@ See [Releasing](docs/RELEASING.md) for local packaging checks, workflow triggers
 
 ## SonarQube
 
-- `make sq-ci` generates the Cobertura coverage report used by the SonarCloud
+- `make sq-ci` runs unit tests and the GPU readback parity test, then generates the Cobertura coverage report used by the SonarCloud
   workflow in CI.
 - `make sq` runs the same coverage step locally and then invokes
   `sonar-scanner`.
 - Local SonarQube scans require `cargo-llvm-cov`, the stable toolchain's `llvm-tools-preview` component, `sonar-scanner`, and a `SONAR_TOKEN` environment variable.
+- Coverage commands require a working wgpu adapter. The Ubuntu Sonar runner installs Mesa Vulkan software rendering, so the GPU pipeline and readback checks run without physical GPU hardware. Local coverage can use Metal, Direct3D or Vulkan. The two expensive autopilot tests remain opt-in.
+- On mixed Homebrew and rustup installations, `LLVM_COV` and `LLVM_PROFDATA` must select tools that match the compiler which produced the profiles. An LLVM profile-version mismatch means the selected tools are older than the compiler.
 - CI checks the repository's `SONAR_TOKEN` before generating coverage. If it is missing, invalid or expired, refresh that Actions secret with a valid project-authorised token. Tokens must never be added to source files or logs.
 - Each scan records the exact Git commit SHA as its project version. The project uses the Previous version new-code definition. Workflow badges report pushes to `main`.
 
