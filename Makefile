@@ -23,8 +23,11 @@ coverage:
 		echo "llvm-tools-preview is required. Install with: rustup component add llvm-tools-preview"; \
 		exit 1; \
 	}
+	rustup run stable cargo llvm-cov clean --workspace
 	mkdir -p target/coverage
-	rustup run stable cargo llvm-cov --all-targets --workspace --cobertura --output-path target/coverage/coverage.xml
+	rustup run stable cargo llvm-cov --all-targets --workspace --no-report
+	rustup run stable cargo llvm-cov --no-report --lib -- gpu_scene::tests --ignored --nocapture
+	rustup run stable cargo llvm-cov report --cobertura --output-path target/coverage/coverage.xml
 
 sq-ci: coverage
 

@@ -1,10 +1,15 @@
 //! Native GPU readback comparisons against the software reference.
 
-use super::*;
+use std::sync::Arc;
+
+use super::{SCENE_FORMAT, SceneRenderer};
 use crate::{
     arcade::ORIGINAL_FRAME_TIME,
     game::{Game, UpdateInput},
-    render::{Circle, Line, RenderTargetSize, Renderer, Sprite},
+    render::{
+        Circle, FrameData, Line, RenderTargetSize, RenderedImage, Renderer, Sprite, SpriteAnchor,
+    },
+    vector::Vector2,
 };
 
 fn read_scene(
