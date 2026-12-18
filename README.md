@@ -28,6 +28,8 @@
 <br clear="left" />
 <!-- markdownlint-enable MD033 -->
 
+---
+
 This is a Rust implementation of Pacman rendered in a native window with `wgpu` and `winit`. The game opens its own window.
 
 [Download released binaries](https://github.com/stephenlclarke/pacman/releases) for macOS ARM64 and Windows x86-64. See the [download and launch instructions](#download-a-binary-from-github) for the correct archive, checksum verification, and extraction steps.
