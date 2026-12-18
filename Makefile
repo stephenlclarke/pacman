@@ -1,7 +1,7 @@
 .PHONY: fmt test clippy ci coverage sq sq-ci sonar run package-test workflow-lint docs-lint release-package gpu-test
 
 SONAR_SCANNER ?= sonar-scanner
-SONAR_ARGS ?= -Dsonar.qualitygate.wait=true
+SONAR_ARGS ?= -Dsonar.qualitygate.wait=true -Dsonar.projectVersion=$(shell git rev-parse HEAD)
 
 fmt:
 	cargo fmt --check

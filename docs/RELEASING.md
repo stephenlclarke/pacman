@@ -9,7 +9,7 @@ The Release workflow builds these native targets:
 
 | Runner | Rust target | Archive |
 | --- | --- | --- |
-| `macos-15` (ARM64) | `aarch64-apple-darwin` | `pacman-<tag>-aarch64-apple-darwin.tar.gz` |
+| `macos-26` (ARM64) | `aarch64-apple-darwin` | `pacman-<tag>-aarch64-apple-darwin.tar.gz` |
 | `windows-2025` (x86-64) | `x86_64-pc-windows-msvc` | `pacman-<tag>-x86_64-pc-windows-msvc.zip` |
 | `ubuntu-24.04` | `x86_64-unknown-linux-gnu` | `pacman-<tag>-x86_64-unknown-linux-gnu.tar.gz` |
 | `ubuntu-24.04-arm` | `aarch64-unknown-linux-gnu` | `pacman-<tag>-aarch64-unknown-linux-gnu.tar.gz` |
@@ -23,6 +23,8 @@ Each archive contains `pacman` or `pacman.exe` plus `README.md`. Graphics, audio
 `.github/workflows/release.yml` runs on pull requests, pushes to `main` and `wgpu`, version-tag pushes matching `v*`, and manual dispatch. Manual dispatch tests the selected ref and uploads Actions artifacts; it does not publish a release. A ref without the wgpu/winit dependencies or wgpu help output fails the checks.
 
 Each native runner checks formatting, release packaging tests, direct renderer dependencies, Rust tests, Clippy, the optimized binary build, and its `--help` output. Linux installs the ALSA development package before building. Checks use `Cargo.lock`. Keep `wgpu-hal` and `gpu-allocator` on their shared `windows` 0.62.0 interface version; resolving the allocator against cpal's older interface breaks Direct3D compilation. Audio dependencies can use additional Windows interfaces independently. The two expensive autopilot tests and one native GPU parity test remain ignored by default; `make gpu-test` explicitly runs the GPU readback comparison on a machine with a working adapter. Workflow action dependencies are pinned to commit SHAs.
+
+Branch and pull-request runs cancel superseded work for the same ref so a queued macOS job does not hold newer builds behind it. Version-tag runs are never cancelled by this rule. The macOS build uses the current macOS 26 ARM64 runner.
 
 Every successful build uploads an Actions artifact retained for 14 days. Tags use the tag in the archive name; other runs use the commit SHA. Only a version-tag push runs the publishing job, and all four build jobs must succeed first. That job checks the four expected archives, writes and verifies SHA256 checksums, creates a draft GitHub Release, uploads all archives and the manifest, and publishes it. Tags with a suffix such as `-rc.1` are marked as prereleases. Ordinary build jobs have read-only repository access; only the publishing job has `contents: write`. The built-in `GITHUB_TOKEN` supplies that permission; no personal token is needed.
 

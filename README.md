@@ -7,8 +7,8 @@
   <a href="#platform-support"><img alt="Platform: macOS ARM64" src="https://img.shields.io/badge/apple-macOS%20ARM64-lightgrey?logo=apple&amp;logoColor=white" /></a>
   <a href="#platform-support"><img alt="Platform: Windows x86-64" src="https://img.shields.io/badge/windows-x86--64-lightgrey?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOSAxOSI%2BPHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0wIDBoOXY5SDB6bTEwIDBoOXY5aC05ek0wIDEwaDl2OUgwem0xMCAwaDl2OWgtOXoiLz48L3N2Zz4%3D" /></a>
   <a href="#platform-support"><img alt="Platform: Linux x86-64 · ARM64" src="https://img.shields.io/badge/linux-x86--64%20%C2%B7%20ARM64-lightgrey?logo=linux" /></a>
-  <a href="https://github.com/stephenlclarke/pacman/actions/workflows/release.yml"><img alt="Build and Release" src="https://github.com/stephenlclarke/pacman/actions/workflows/release.yml/badge.svg" /></a>
-  <a href="https://github.com/stephenlclarke/pacman/actions/workflows/sonar.yml"><img alt="SonarCloud scan" src="https://github.com/stephenlclarke/pacman/actions/workflows/sonar.yml/badge.svg" /></a>
+  <a href="https://github.com/stephenlclarke/pacman/actions/workflows/release.yml"><img alt="Build and Release" src="https://github.com/stephenlclarke/pacman/actions/workflows/release.yml/badge.svg?branch=main&amp;event=push" /></a>
+  <a href="https://github.com/stephenlclarke/pacman/actions/workflows/sonar.yml"><img alt="SonarCloud scan" src="https://github.com/stephenlclarke/pacman/actions/workflows/sonar.yml/badge.svg?branch=main&amp;event=push" /></a>
   <a href="https://github.com/stephenlclarke/pacman/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/stephenlclarke/pacman" /></a>
 </p>
 <p>
@@ -187,6 +187,8 @@ See [Releasing](docs/RELEASING.md) for local packaging checks, workflow triggers
 - `make sq` runs the same coverage step locally and then invokes
   `sonar-scanner`.
 - Local SonarQube scans require `cargo-llvm-cov`, the stable toolchain's `llvm-tools-preview` component, `sonar-scanner`, and a `SONAR_TOKEN` environment variable.
+- CI checks the repository's `SONAR_TOKEN` before generating coverage. If it is missing, invalid or expired, refresh that Actions secret with a valid project-authorised token. Tokens must never be added to source files or logs.
+- Each scan records the exact Git commit SHA as its project version. The project uses the Previous version new-code definition. Workflow badges report pushes to `main`.
 
 ## XYZZY Mode
 
