@@ -12,6 +12,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: sonar-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   sonar:
     name: Sonar scan
@@ -43,6 +47,36 @@ jobs:
         with:
           tool: cargo-llvm-cov
 
+      - name: Validate SonarCloud authentication
+        if: >-
+          github.event_name != 'pull_request' ||
+          github.event.pull_request.user.login != 'dependabot[bot]'
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: |
+          python3 - <<'PYTHON'
+          import json
+          import os
+          import urllib.error
+          import urllib.request
+
+          token = os.environ.get("SONAR_TOKEN", "")
+          if not token:
+              raise SystemExit("SONAR_TOKEN is missing from repository secrets")
+          request = urllib.request.Request(
+              "https://sonarcloud.io/api/authentication/validate",
+              headers={"Authorization": "Bearer " + token},
+          )
+          try:
+              with urllib.request.urlopen(request, timeout=20) as response:
+                  valid = json.load(response).get("valid", False)
+          except urllib.error.URLError:
+              raise SystemExit("SonarCloud authentication request failed; check service access and SONAR_TOKEN")
+          if not valid:
+              raise SystemExit("SONAR_TOKEN is invalid or expired; refresh the repository secret")
+          print("SonarCloud authentication validated")
+          PYTHON
+
       - name: Generate coverage report
         run: make sq-ci
 
@@ -57,3 +91,4 @@ jobs:
         with:
           args: >
             -Dsonar.qualitygate.wait=true
+            -Dsonar.projectVersion=${{ github.sha }}

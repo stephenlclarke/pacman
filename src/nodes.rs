@@ -381,7 +381,7 @@ impl MazeData {
 
         let width = tiles
             .first()
-            .map(|row| row.len())
+            .map(Vec::len)
             .expect("maze text should contain at least one row");
         assert!(tiles.iter().all(|row| row.len() == width));
 
@@ -392,7 +392,7 @@ impl MazeData {
         let tiles = rows.iter().map(|row| row.to_vec()).collect::<Vec<_>>();
         let width = tiles
             .first()
-            .map(|row| row.len())
+            .map(Vec::len)
             .expect("maze data should contain at least one row");
 
         Self { tiles, width }
