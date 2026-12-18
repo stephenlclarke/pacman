@@ -1,20 +1,32 @@
 <!-- markdownlint-disable MD013 -->
 # PacMan
 
-[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=stephenlclarke_pacman&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=stephenlclarke_pacman)
-[![Bugs](https://sonarcloud.io/api/project_badges/measure?project=stephenlclarke_pacman&metric=bugs)](https://sonarcloud.io/summary/new_code?id=stephenlclarke_pacman)
-[![Code Smells](https://sonarcloud.io/api/project_badges/measure?project=stephenlclarke_pacman&metric=code_smells)](https://sonarcloud.io/summary/new_code?id=stephenlclarke_pacman)
-[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=stephenlclarke_pacman&metric=coverage)](https://sonarcloud.io/summary/new_code?id=stephenlclarke_pacman)
-[![Duplicated Lines (%)](https://sonarcloud.io/api/project_badges/measure?project=stephenlclarke_pacman&metric=duplicated_lines_density)](https://sonarcloud.io/summary/new_code?id=stephenlclarke_pacman)
-[![Lines of Code](https://sonarcloud.io/api/project_badges/measure?project=stephenlclarke_pacman&metric=ncloc)](https://sonarcloud.io/summary/new_code?id=stephenlclarke_pacman)
-[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=stephenlclarke_pacman&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=stephenlclarke_pacman)
-[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=stephenlclarke_pacman&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=stephenlclarke_pacman)
-[![Technical Debt](https://sonarcloud.io/api/project_badges/measure?project=stephenlclarke_pacman&metric=sqale_index)](https://sonarcloud.io/summary/new_code?id=stephenlclarke_pacman)
-[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=stephenlclarke_pacman&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=stephenlclarke_pacman)
-[![Vulnerabilities](https://sonarcloud.io/api/project_badges/measure?project=stephenlclarke_pacman&metric=vulnerabilities)](https://sonarcloud.io/summary/new_code?id=stephenlclarke_pacman)
-![Repo Visitors](https://visitor-badge.laobi.icu/badge?page_id=stephenlclarke.pacman)
-
----
+<!-- markdownlint-disable MD033 -->
+<p>
+  <img align="left" hspace="20" src="assets/icons/pacman.png" width="200" height="200" alt="Pacman icon: the yellow Pacman sprite used in the game" />
+  <a href="#platform-support"><img alt="Platforms: macOS ARM64, Windows x86-64 and Linux" src="https://img.shields.io/badge/platform-macOS%20ARM64%20%7C%20Windows%20x86--64%20%7C%20Linux-lightgrey?logo=apple&amp;logoColor=black" /></a>
+  <a href="https://github.com/stephenlclarke/pacman/actions/workflows/release.yml"><img alt="Build and Release" src="https://github.com/stephenlclarke/pacman/actions/workflows/release.yml/badge.svg" /></a>
+  <a href="https://github.com/stephenlclarke/pacman/actions/workflows/sonar.yml"><img alt="SonarCloud scan" src="https://github.com/stephenlclarke/pacman/actions/workflows/sonar.yml/badge.svg" /></a>
+  <a href="https://github.com/stephenlclarke/pacman/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/stephenlclarke/pacman" /></a>
+</p>
+<p>
+  <a href="https://sonarcloud.io/summary/new_code?id=stephenlclarke_pacman"><img alt="Quality Gate Status" src="https://sonarcloud.io/api/project_badges/measure?project=stephenlclarke_pacman&amp;metric=alert_status" /></a>
+  <a href="https://sonarcloud.io/summary/new_code?id=stephenlclarke_pacman"><img alt="Coverage" src="https://sonarcloud.io/api/project_badges/measure?project=stephenlclarke_pacman&amp;metric=coverage" /></a>
+  <a href="https://sonarcloud.io/summary/new_code?id=stephenlclarke_pacman"><img alt="Bugs" src="https://sonarcloud.io/api/project_badges/measure?project=stephenlclarke_pacman&amp;metric=bugs" /></a>
+  <a href="https://sonarcloud.io/summary/new_code?id=stephenlclarke_pacman"><img alt="Code Smells" src="https://sonarcloud.io/api/project_badges/measure?project=stephenlclarke_pacman&amp;metric=code_smells" /></a>
+  <a href="https://sonarcloud.io/summary/new_code?id=stephenlclarke_pacman"><img alt="Security Rating" src="https://sonarcloud.io/api/project_badges/measure?project=stephenlclarke_pacman&amp;metric=security_rating" /></a>
+  <a href="https://sonarcloud.io/summary/new_code?id=stephenlclarke_pacman"><img alt="Maintainability Rating" src="https://sonarcloud.io/api/project_badges/measure?project=stephenlclarke_pacman&amp;metric=sqale_rating" /></a>
+  <a href="https://sonarcloud.io/summary/new_code?id=stephenlclarke_pacman"><img alt="Duplicated Lines" src="https://sonarcloud.io/api/project_badges/measure?project=stephenlclarke_pacman&amp;metric=duplicated_lines_density" /></a>
+  <a href="https://sonarcloud.io/summary/new_code?id=stephenlclarke_pacman"><img alt="Lines of Code" src="https://sonarcloud.io/api/project_badges/measure?project=stephenlclarke_pacman&amp;metric=ncloc" /></a>
+  <a href="https://sonarcloud.io/summary/new_code?id=stephenlclarke_pacman"><img alt="Reliability Rating" src="https://sonarcloud.io/api/project_badges/measure?project=stephenlclarke_pacman&amp;metric=reliability_rating" /></a>
+  <a href="https://sonarcloud.io/summary/new_code?id=stephenlclarke_pacman"><img alt="Vulnerabilities" src="https://sonarcloud.io/api/project_badges/measure?project=stephenlclarke_pacman&amp;metric=vulnerabilities" /></a>
+  <a href="https://sonarcloud.io/summary/new_code?id=stephenlclarke_pacman"><img alt="Technical Debt" src="https://sonarcloud.io/api/project_badges/measure?project=stephenlclarke_pacman&amp;metric=sqale_index" /></a>
+</p>
+<p>
+  <img alt="Repo Visitors" src="https://visitor-badge.laobi.icu/badge?page_id=stephenlclarke.pacman" />
+</p>
+<br clear="left" />
+<!-- markdownlint-enable MD033 -->
 
 This is a Rust implementation of Pacman rendered in a native window with `wgpu` and `winit`. The game opens its own window.
 
