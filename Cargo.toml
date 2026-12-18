@@ -14,9 +14,9 @@ anyhow = "1.0"
 bytemuck = { version = "1.25", features = ["derive"] }
 fastrand = "2.3"
 png = "0.18"
-pollster = "0.4"
-rodio = "0.22"
-wgpu = "29.0.3"
+pollster = "1.0"
+rodio = "0.23"
+wgpu = "30.0.0"
 winit = "0.30.13"
 
 [dev-dependencies]
