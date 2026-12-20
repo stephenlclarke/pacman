@@ -14,6 +14,8 @@ The Release workflow builds these native targets:
 | `ubuntu-24.04` | `x86_64-unknown-linux-gnu` | `pacman-<tag>-x86_64-unknown-linux-gnu.tar.gz` |
 | `ubuntu-24.04-arm` | `aarch64-unknown-linux-gnu` | `pacman-<tag>-aarch64-unknown-linux-gnu.tar.gz` |
 
+The current patch release is `v1.1.1`. Its changes are recorded in the [release notes](releases/v1.1.1.md).
+
 GitHub documents these runner architectures in its [hosted runner reference](https://docs.github.com/en/actions/reference/runners/github-hosted-runners). Windows x86 means x86-64 in this repository. There is no 32-bit Windows or Intel macOS release target.
 
 Each archive contains `pacman` or `pacman.exe` plus `README.md`. Graphics, audio, and arcade defaults are embedded. A graphical desktop and suitable graphics drivers are required to play. The build checks do not open a window or verify interactive graphics/audio. macOS and Windows binaries do not have distribution signing or notarization; this workflow does not create installers or app bundles.
@@ -57,9 +59,9 @@ python scripts/package_release.py --target x86_64-pc-windows-msvc --label local
 1. Land the wgpu runtime and this workflow through the repository's pull-request process. Select the tested GPU-composition commit rather than an unrelated source ref.
 2. Select an unused version. Update `Cargo.toml` and the package entry in `Cargo.lock` together, and update documentation that names the released version.
 3. Run local checks and confirm that all native workflow jobs pass for the exact commit to release.
-4. Create an annotated tag such as `v1.1.0` on that validated commit and push that tag. Use `v1.1.0-rc.1` for a prerelease. Do not move or reuse an existing tag.
+4. Create an annotated tag such as `v1.1.1` on that validated commit and push that tag. Use `v1.1.1-rc.1` for a prerelease. Do not move or reuse an existing tag.
 5. Check the Release workflow and confirm that GitHub Releases contains all four archives and `pacman-<tag>-SHA256SUMS.txt`. Download and compare archive hashes before announcing the release.
-6. Update the Homebrew tap separately if it should follow the new release. Its existing `1.0.0_1` formula pins the published wgpu commit, and its HEAD source follows `wgpu`; a GitHub Release does not automatically update the tap.
+6. Update the Homebrew tap separately if it should follow the new release. The stable formula uses the version-tag source archive and its verified SHA256; remove an old formula revision when changing the upstream version. HEAD follows `main`. Build and test the formula, run its strict online audit, then merge the tap update. A GitHub Release does not automatically update the tap.
 
 The workflow uses a draft so incomplete uploads are not published. If publication fails after draft creation, inspect the failed job and remove the incomplete draft before rerunning the workflow. The workflow deliberately refuses to overwrite an existing release. Never delete a published release or retag a version to recover an incomplete draft.
 

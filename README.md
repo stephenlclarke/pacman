@@ -46,10 +46,10 @@ This is a Rust implementation of Pacman rendered in a native window with `wgpu` 
 
 ## Build and Run
 
-Version `v1.1.0` includes GPU scene composition and native desktop release packages. Start a source checkout with:
+Version `v1.1.1` includes the latest dependency, Windows build and release-validation fixes, with GPU scene composition and native desktop release packages. Start a source checkout with:
 
 ```sh
-git clone --branch v1.1.0 https://github.com/stephenlclarke/pacman.git
+git clone --branch v1.1.1 https://github.com/stephenlclarke/pacman.git
 cd pacman
 cargo build --locked
 cargo run --release
@@ -113,13 +113,13 @@ brew test stephenlclarke/tap/pacman
 pacman --help
 ```
 
-The formula builds from source with Homebrew's Rust dependency and installs the `pacman` command. Its currently published pin has wgpu presentation with CPU frame composition; use the source branch above to try the new GPU scene composer before the tap is updated. The published formula version `1.0.0_1` pins wgpu commit `cd49a1a0f407801cdc492ba61b4cdc5f8afb42c5` with a verified SHA256. The optional `brew install --HEAD stephenlclarke/tap/pacman` follows the `wgpu` branch. Linux builds also require the formula's `alsa-lib` and `pkgconf` dependencies. Interactive play requires a graphical desktop and a GPU supported by wgpu; the help and formula test run without opening a window.
+The formula builds version `1.1.1` from the checksum-verified release source archive with Homebrew's Rust dependency and installs the `pacman` command. It uses the same wgpu GPU scene composer as the released binaries. The optional `brew install --HEAD stephenlclarke/tap/pacman` follows `main`. Linux builds also require the formula's `alsa-lib` and `pkgconf` dependencies. Interactive play requires a graphical desktop and a GPU supported by wgpu; the help and formula test run without opening a window.
 
 Remove the Homebrew installation with `brew uninstall stephenlclarke/tap/pacman`. Scores and customisations in `~/.xyzzy/pacman/` remain available for a later installation.
 
 Install directly from git with Cargo:
 
-- `cargo install --git https://github.com/stephenlclarke/pacman --tag v1.1.0 pacman`
+- `cargo install --git https://github.com/stephenlclarke/pacman --tag v1.1.1 pacman`
 
 `cargo install` builds with Cargo's release profile by default. Do not pass `--debug` unless you explicitly want a slower debug build.
 
@@ -129,29 +129,29 @@ After installation, run the game with:
 
 ### Download a Binary from GitHub
 
-Open the [v1.1.0 release](https://github.com/stephenlclarke/pacman/releases/tag/v1.1.0) or [all GitHub Releases](https://github.com/stephenlclarke/pacman/releases) and download the archive for your computer. The publication process is described in [Releasing](docs/RELEASING.md). These archives contain the executable and this README; Rust and Cargo are not needed to run them.
+Open the [v1.1.1 release](https://github.com/stephenlclarke/pacman/releases/tag/v1.1.1) or [all GitHub Releases](https://github.com/stephenlclarke/pacman/releases) and download the archive for your computer. The publication process is described in [Releasing](docs/RELEASING.md). These archives contain the executable and this README; Rust and Cargo are not needed to run them.
 
 | Platform | Release asset |
 | --- | --- |
-| macOS Apple Silicon (ARM64) | [macOS ARM64 archive](https://github.com/stephenlclarke/pacman/releases/download/v1.1.0/pacman-v1.1.0-aarch64-apple-darwin.tar.gz) |
-| Windows Intel/AMD (x86-64) | [Windows x86-64 archive](https://github.com/stephenlclarke/pacman/releases/download/v1.1.0/pacman-v1.1.0-x86_64-pc-windows-msvc.zip) |
-| Linux Intel/AMD (x86-64) | [Linux x86-64 archive](https://github.com/stephenlclarke/pacman/releases/download/v1.1.0/pacman-v1.1.0-x86_64-unknown-linux-gnu.tar.gz) |
-| Linux ARM64 | [Linux ARM64 archive](https://github.com/stephenlclarke/pacman/releases/download/v1.1.0/pacman-v1.1.0-aarch64-unknown-linux-gnu.tar.gz) |
+| macOS Apple Silicon (ARM64) | [macOS ARM64 archive](https://github.com/stephenlclarke/pacman/releases/download/v1.1.1/pacman-v1.1.1-aarch64-apple-darwin.tar.gz) |
+| Windows Intel/AMD (x86-64) | [Windows x86-64 archive](https://github.com/stephenlclarke/pacman/releases/download/v1.1.1/pacman-v1.1.1-x86_64-pc-windows-msvc.zip) |
+| Linux Intel/AMD (x86-64) | [Linux x86-64 archive](https://github.com/stephenlclarke/pacman/releases/download/v1.1.1/pacman-v1.1.1-x86_64-unknown-linux-gnu.tar.gz) |
+| Linux ARM64 | [Linux ARM64 archive](https://github.com/stephenlclarke/pacman/releases/download/v1.1.1/pacman-v1.1.1-aarch64-unknown-linux-gnu.tar.gz) |
 
 Windows x86 means the 64-bit `x86_64` target here; 32-bit Windows is not built. macOS uses the native Metal backend through wgpu. Windows needs a working wgpu-compatible graphics driver. These are command-line executables that open a game window, not installers or macOS `.app` bundles. They are not Developer ID signed or notarized, and the Windows executable is not Authenticode signed.
 
-Download the matching archive and [SHA256 checksum manifest](https://github.com/stephenlclarke/pacman/releases/download/v1.1.0/pacman-v1.1.0-SHA256SUMS.txt) from the same release. The examples below use `v1.1.0`; substitute the selected version when installing another release. On macOS, compare the output of `shasum -a 256 pacman-v1.1.0-aarch64-apple-darwin.tar.gz` with the matching manifest entry, then extract and launch:
+Download the matching archive and [SHA256 checksum manifest](https://github.com/stephenlclarke/pacman/releases/download/v1.1.1/pacman-v1.1.1-SHA256SUMS.txt) from the same release. The examples below use `v1.1.1`; substitute the selected version when installing another release. On macOS, compare the output of `shasum -a 256 pacman-v1.1.1-aarch64-apple-darwin.tar.gz` with the matching manifest entry, then extract and launch:
 
 ```sh
-tar -xzf pacman-v1.1.0-aarch64-apple-darwin.tar.gz
+tar -xzf pacman-v1.1.1-aarch64-apple-darwin.tar.gz
 ./pacman --help
 ./pacman
 ```
 
-On Windows, compare `Get-FileHash .\pacman-v1.1.0-x86_64-pc-windows-msvc.zip -Algorithm SHA256` with the matching manifest entry. In PowerShell, extract and launch:
+On Windows, compare `Get-FileHash .\pacman-v1.1.1-x86_64-pc-windows-msvc.zip -Algorithm SHA256` with the matching manifest entry. In PowerShell, extract and launch:
 
 ```powershell
-Expand-Archive .\pacman-v1.1.0-x86_64-pc-windows-msvc.zip -DestinationPath .\pacman
+Expand-Archive .\pacman-v1.1.1-x86_64-pc-windows-msvc.zip -DestinationPath .\pacman
 .\pacman\pacman.exe --help
 .\pacman\pacman.exe
 ```
